@@ -1,0 +1,8 @@
+/target/
+/crates/oxnb-kernel/target/
+/build/
+*.iso
+*.elf
+*.o
+Cargo.lock
+release/

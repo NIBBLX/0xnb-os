@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use 0xNB-OS in your research or engineering, please cite it as below."
+title: "0xNB-OS: Verified Single-Level Capability Framekernel with In-Kernel Anti-Ransomware Immunity"
+version: "1.0.0"
+date-released: "2026-12-16"
+license: Apache-2.0
+authors:
+  - family-names: "Patra"
+    given-names: "Akash"
+    orcid: "https://orcid.org/0009-0002-6774-7734"
+repository-code: "https://github.com/NIBBLX/0xnb-os"

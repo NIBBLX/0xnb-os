@@ -1,0 +1,26 @@
+[package]
+name = "oxnb-kernel"
+version = "1.0.0"
+edition = "2024"
+license = "Apache-2.0"
+authors = ["Akash Patra <ORCID:0009-0002-6774-7734>"]
+repository = "https://github.com/NIBBLX/0xnb-os"
+description = "0xNB-OS Bare-Metal x86_64 Multiboot2 Bootable Kernel Image"
+
+[lib]
+crate-type = ["staticlib"]
+path = "src/lib.rs"
+
+[dependencies]
+oxnb-proto = { path = "../oxnb-proto" }
+oxnb-tcb = { path = "../oxnb-tcb" }
+oxnb-os = { path = "../oxnb-os" }
+
+[profile.release]
+panic = "abort"
+opt-level = 2
+lto = false
+codegen-units = 1
+
+[profile.dev]
+panic = "abort"

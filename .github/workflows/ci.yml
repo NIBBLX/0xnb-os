@@ -1,0 +1,35 @@
+name: 0xNB-OS 4-Gate Bare-Metal & Security CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install OS Build & QEMU Toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-system-x86 nasm grub-pc-bin xorriso mtools gcc
+
+      - name: Install Rust Nightly & x86_64-unknown-none Target
+        run: |
+          rustup toolchain install nightly --component rust-src
+          rustup default nightly
+          rustup target add x86_64-unknown-none
+
+      - name: Gate 1 — Rust Workspace & Deterministic Kernel Simulator (-D warnings)
+        run: make test
+
+      - name: Gate 2 — C11 Legacy Driver Shim & libvista ABI (ASan + UBSan)
+        run: make c-sdk
+
+      - name: Gate 3 — Bare-Metal x86_64 Multiboot2 ISO & Live QEMU 12/12 Self-Test
+        run: make qemu
+
+      - name: Gate 4 — Strict W^X ELF64 & #![forbid(unsafe_code)] Audit
+        run: make audit

@@ -1,0 +1,12 @@
+[package]
+name = "oxnb-dst"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[dependencies]
+oxnb-proto = { path = "../oxnb-proto" }
+oxnb-tcb = { path = "../oxnb-tcb" }
+oxnb-os = { path = "../oxnb-os" }
